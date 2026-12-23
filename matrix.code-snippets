@@ -67,7 +67,7 @@
 			"            {",
 			"                for (int j = 0; j < b.m; j++)",
 			"                {",
-			"                    ans.a[i][j] = (ans.a[i][j] + a[i][k] * b.a[k][j]);",
+			"                    ans.a[i][j] += a[i][k] * b.a[k][j];",
 			"                }",
 			"            }",
 			"        }",
