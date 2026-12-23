@@ -263,27 +263,31 @@
 	"Iterative Segtree": {
 		"prefix": "iterseg",
 		"body": [
-			"template<typename T, typename F> struct SegTree { // cmb(ID,b) = b",
-			"    T ID; F cmb;",
+			"template<typename T, typename F> struct SegTree {",
 			"    int n; vector<T> seg;",
-			"    SegTree(int _n, T id, const F& _cmb) : ID(id), cmb(_cmb) {",
-			"        for (n = 1; n < _n; ) n *= 2; ",
-			"        seg.assign(2*n,ID); ",
+			"    T ID; F cmb;",
+			"    SegTree(int _n, T id, const F& _cmb) : n(1), ID(id), cmb(_cmb) {",
+			"        while (n < _n) n *= 2;",
+			"        seg.assign(2*n,ID);",
 			"    }",
-			"    void pull(int p) { seg[p] = cmb(seg[2*p],seg[2*p+1]); }",
-			"    void upd(int p, T val) { // set val at position p",
-			"        seg[p += n] = val; for (p /= 2; p; p /= 2) pull(p); }",
+			"    void pull(int p) { seg[p] = cmb(seg[p << 1],seg[p << 1 | 1]); }",
+			"    SegTree(const vector<T>& a, T id, const F& _cmb) : SegTree(sz(a), id, _cmb) {",
+			"        for(int i=0;i<sz(a);++i) seg[i + n] = a[i];",
+			"        for(int i=n; i --> 0; ) pull(i);",
+			"    }",
+			"    void set(int p, T val) { // set val at position p",
+			"        for (seg[p += n] = val; p >>= 1;) pull(p); }",
 			"    T query(int l, int r) {    // zero-indexed, inclusive",
 			"        T ra = ID, rb = ID;",
-			"        for (l += n, r += n+1; l < r; l /= 2, r /= 2) {",
+			"        for (l += n, r += n+1; l < r; l >>= 1, r >>= 1) {",
 			"            if (l&1) ra = cmb(ra,seg[l++]);",
 			"            if (r&1) rb = cmb(seg[--r],rb);",
 			"        }",
 			"        return cmb(ra,rb);",
 			"    }",
-			"};",
+			"}; // SegTree st(n, 0LL, lambda)",
 			""
 		],
-		"description": "SegTree st(n, 0LL, [&](int a, int b) { return a + b; });"
+		"description": ""
 	}
 }

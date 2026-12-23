@@ -3,7 +3,7 @@
 		"scope": "cpp",
 		"prefix": "sparsetable",
 		"body": [
-			"template <typename T, typename F>",
+			"template <typename F, typename T = int>",
 			"class SparseTable {",
 			" public:",
 			"  int n;",
@@ -23,14 +23,20 @@
 			"    }",
 			"  }",
 			"",
+			"  SparseTable(int _n, const F& f) : SparseTable([&] {",
+			"    vector<T> id(_n);",
+			"    iota(all(id), 0);",
+			"    return id;",
+			"  }(), f) {}",
+			"",
 			"  T get(int from, int to) const {",
 			"    assert(0 <= from && from <= to && to <= n - 1);",
 			"    int lg = 32 - __builtin_clz(to - from + 1) - 1;",
 			"    return func(mat[lg][from], mat[lg][to - (1 << lg) + 1]);",
 			"  }",
-			"};",
+			"}; // SparseTable st(n, [&](int i, int j) { return a[i] <= a[j] ? i : j; });",
 			""
 		],
-		"description": "vi id(n); iota(all(id), 0); SparseTable st(id, [&](int i, int j) { return a[i] <= a[j] ? i : j; });"
+		"description": ""
 	}
 }
