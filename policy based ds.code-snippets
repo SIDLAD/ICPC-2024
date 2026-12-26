@@ -18,7 +18,7 @@
 		  "    }",
 		  "",
 		  "    template<typename T>",
-		  "    size_t operator()(T x) const {",
+		  "    size_t operator()(T x) const noexcept {",
 		  "        static const uint64_t FIXED_RANDOM = chrono::steady_clock::now().time_since_epoch().count();",
 		  "        if constexpr (sizeof(T) > 8) // __int128: mix both halves",
 		  "            return splitmix64((uint64_t)x + splitmix64((uint64_t)(x >> 64) + FIXED_RANDOM));",
